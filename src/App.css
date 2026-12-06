@@ -452,7 +452,6 @@
 .section-wrap {
   width: min(1180px, calc(100% - 64px));
   margin: 0 auto;
-  scroll-margin-top: 100px;
 }
 
 .about-section {
@@ -962,7 +961,6 @@
   padding: 90px 32px;
   background: #e9ebdf;
   color: var(--graphite);
-  scroll-margin-top: 78px;
 }
 
 .contact-inner {
@@ -1252,11 +1250,6 @@
   .main-nav a {
     flex: 0 0 auto;
     font-size: 11px;
-  }
-
-  .section-wrap,
-  .contact-section {
-    scroll-margin-top: 115px;
   }
 
   .hero {
