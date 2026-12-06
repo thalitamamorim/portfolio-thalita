@@ -138,7 +138,7 @@ const academicProjects = [
     title: "Sistema de Apoio à Decisão",
     description: "Projeto em desenvolvimento.",
     focus: [],
-    symbol: "HIS",
+    symbol: "SAD",
   },
   {
     number: "02",
