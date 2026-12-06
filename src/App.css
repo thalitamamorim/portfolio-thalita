@@ -155,7 +155,7 @@
   letter-spacing: -7px;
 }
 
-.intro-content h1 {
+.intro-content .intro-name {
   margin: 25px 0 8px;
   color: var(--graphite);
   font-family: Georgia, "Times New Roman", serif;
