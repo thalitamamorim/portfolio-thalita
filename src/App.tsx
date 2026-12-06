@@ -16,6 +16,29 @@ type ImageDeckProps = {
   label: string;
 };
 
+const imageCaptions: Record<string, string> = {
+  "cis-login.png": "Tela de acesso ao sistema.",
+  "cis-dashboard.png": "Painel principal com visão geral das operações.",
+  "cis-fornecedores.png": "Área de consulta e gerenciamento de fornecedores.",
+  "caza-caixa.png": "Tela de acompanhamento das movimentações de caixa.",
+  "caza-relatorio.png": "Relatório para visualização das informações da operação.",
+  "caza-insumos.png": "Área de organização e acompanhamento de insumos.",
+  "gestoque-login.png": "Tela de autenticação do sistema.",
+  "gestoque-fornecedores.png": "Área administrativa de fornecedores.",
+  "gestoque-produtos.png": "Listagem e gerenciamento de produtos.",
+  "sistema-escolar-boas-vindas.png": "Tela inicial da aplicação escolar.",
+  "sistema-escolar-alunos.png": "Área de cadastro e consulta de alunos.",
+  "sistema-escolar-menu.png": "Menu principal e navegação entre áreas.",
+  "computacao-grafica-ablacao.png": "Análise de ablação das métricas de segmentação 3D.",
+  "computacao-grafica-dashboard.png": "Painel de visualização dos experimentos de segmentação.",
+  "computacao-grafica-benchmark-resultados.png": "Resultados comparativos do benchmark de representações volumétricas.",
+};
+
+function getImageCaption(image: string) {
+  const filename = image.split("/").pop() ?? "";
+  return imageCaptions[filename] ?? "Registro visual do projeto.";
+}
+
 const projects: Project[] = [
   {
     name: "Sistema CIS",
@@ -267,6 +290,7 @@ function ImageDeck({ images, label }: ImageDeckProps) {
             <button className="image-zoom-close" ref={closeButtonRef} type="button" onClick={() => setZoomedIndex(null)} aria-label="Fechar galeria ampliada">×</button>
             {images.length > 1 && <button className="image-zoom-nav image-zoom-prev" type="button" onClick={() => setZoomedIndex((current) => current === null ? 0 : (current - 1 + images.length) % images.length)} aria-label="Ver imagem anterior">‹</button>}
             <img src={images[zoomedIndex]} alt={`${label} — imagem ${zoomedIndex + 1} de ${images.length}`} />
+            <p className="image-zoom-caption">{getImageCaption(images[zoomedIndex])}</p>
             {images.length > 1 && <button className="image-zoom-nav image-zoom-next" type="button" onClick={() => setZoomedIndex((current) => current === null ? 0 : (current + 1) % images.length)} aria-label="Ver próxima imagem">›</button>}
             <span className="image-zoom-counter" aria-live="polite">{zoomedIndex + 1}/{images.length}</span>
           </div>
