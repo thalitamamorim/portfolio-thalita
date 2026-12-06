@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./App.css";
 
 type Project = {
@@ -141,6 +141,9 @@ const academicProjects = [
 function ImageDeck({ images, label }: ImageDeckProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [zoomedImage, setZoomedImage] = useState<string | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     if (images.length < 2) return;
@@ -155,15 +158,47 @@ function ImageDeck({ images, label }: ImageDeckProps) {
   useEffect(() => {
     if (!zoomedImage) return;
 
+    const dialog = dialogRef.current;
+    const previousFocus = openerRef.current;
+    const getFocusableElements = () =>
+      dialog?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+
+    closeButtonRef.current?.focus();
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setZoomedImage(null);
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusableElements = getFocusableElements();
+      if (!focusableElements?.length) {
+        event.preventDefault();
+        return;
+      }
+
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault();
+        firstElement.focus();
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
 
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      previousFocus?.focus();
+    };
   }, [zoomedImage]);
 
   if (images.length === 0) return null;
@@ -191,7 +226,10 @@ function ImageDeck({ images, label }: ImageDeckProps) {
             className={`image-deck-card image-deck-card--${item.position}`}
             type="button"
             key={`${item.image}-${item.position}`}
-            onClick={() => setZoomedImage(item.image)}
+            onClick={(event) => {
+              openerRef.current = event.currentTarget;
+              setZoomedImage(item.image);
+            }}
             aria-label={`Ampliar imagem ${index + 1} de ${label}`}
           >
             <img
@@ -221,6 +259,7 @@ function ImageDeck({ images, label }: ImageDeckProps) {
         >
           <div
             className="image-zoom-content"
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-label={`Imagem ampliada: ${label}`}
@@ -228,6 +267,7 @@ function ImageDeck({ images, label }: ImageDeckProps) {
           >
             <button
               className="image-zoom-close"
+              ref={closeButtonRef}
               type="button"
               onClick={() => setZoomedImage(null)}
               aria-label="Fechar imagem ampliada"
@@ -246,6 +286,9 @@ function ImageDeck({ images, label }: ImageDeckProps) {
 function App() {
   const [showIntro, setShowIntro] = useState(true);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const projectDialogRef = useRef<HTMLElement | null>(null);
+  const projectCloseButtonRef = useRef<HTMLButtonElement | null>(null);
+  const projectOpenerRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -258,15 +301,47 @@ function App() {
   useEffect(() => {
     if (!selectedProject) return;
 
+    const dialog = projectDialogRef.current;
+    const previousFocus = projectOpenerRef.current;
+    const getFocusableElements = () =>
+      dialog?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+
+    projectCloseButtonRef.current?.focus();
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setSelectedProject(null);
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusableElements = getFocusableElements();
+      if (!focusableElements?.length) {
+        event.preventDefault();
+        return;
+      }
+
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault();
+        firstElement.focus();
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
 
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      previousFocus?.focus();
+    };
   }, [selectedProject]);
 
   return (
@@ -469,7 +544,10 @@ function App() {
 
                   <button
                     className="text-link project-button"
-                    onClick={() => setSelectedProject(project)}
+                    onClick={(event) => {
+                      projectOpenerRef.current = event.currentTarget;
+                      setSelectedProject(project);
+                    }}
                     type="button"
                   >
                     Ver case <span aria-hidden="true">↗</span>
@@ -683,6 +761,7 @@ function App() {
         >
           <section
             className="case-modal"
+            ref={projectDialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="case-title"
@@ -690,6 +769,7 @@ function App() {
           >
             <button
               className="modal-close"
+              ref={projectCloseButtonRef}
               type="button"
               onClick={() => setSelectedProject(null)}
               aria-label="Fechar detalhes do projeto"
