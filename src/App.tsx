@@ -275,7 +275,7 @@ function App() {
         <div className="intro-screen">
           <div className="intro-content">
             <span className="intro-monogram">TA.</span>
-            <h1>THALITA AMORIM</h1>
+            <p className="intro-name">THALITA AMORIM</p>
             <p>SOFTWARE DEVELOPER</p>
 
             <div className="intro-progress">
