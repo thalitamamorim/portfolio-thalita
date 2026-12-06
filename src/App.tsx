@@ -653,7 +653,7 @@ function App() {
           <div className="section-topline">
             <div>
               <span className="section-kicker">04 / Colaborações</span>
-              <h2>Contribuições.</h2>
+              <h2>Projetos em equipe.</h2>
             </div>
           </div>
 
