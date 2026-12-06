@@ -112,8 +112,9 @@ portfolio-thalita/
 
 Desenvolvido por **Thalita Amorim**.
 
+- **Portfólio:** [Acesse a versão publicada](https://portfolio-thalita-iota.vercel.app)
 - **GitHub:** [thalitamamorim](https://github.com/thalitamamorim)
-- **Repositório:** [portfolio-thalita](https://github.com/thalitamamorim/portfolio-thalita)
+- **E-mail:** [thalita.muniz.amorim@gmail.com](mailto:thalita.muniz.amorim@gmail.com)
 
 ## Direitos de uso
 
