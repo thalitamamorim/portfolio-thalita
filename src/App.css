@@ -1623,7 +1623,7 @@
 .image-zoom-content img {
   display: block;
   max-width: 100%;
-  max-height: 85vh;
+  max-height: 78vh;
   object-fit: contain;
   border: 5px solid #fbfaf6;
   border-radius: 8px;
@@ -1657,6 +1657,15 @@
 
 .image-zoom-prev { left: -64px; }
 .image-zoom-next { right: -64px; }
+
+.image-zoom-caption {
+  max-width: min(90vw, 900px);
+  margin: 12px auto 0;
+  color: #fbfaf6;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  text-align: center;
+}
 
 .image-zoom-counter {
   display: block;
