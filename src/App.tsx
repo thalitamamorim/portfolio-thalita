@@ -271,7 +271,7 @@ function ImageDeck({ images, label }: ImageDeckProps) {
             <span className="image-zoom-counter" aria-live="polite">{zoomedIndex + 1}/{images.length}</span>
           </div>
         </div>
-      )})}
+      )}
     </>
   );
 }
