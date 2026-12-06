@@ -144,9 +144,9 @@ const academicProjects = [
     number: "02",
     category: "Estudo e pesquisa",
     title:
-      "Segmentação 3D de Fluidos em Tempo Real: Benchmark de Representações Volumétricas no Pipe Flow OpenFOAM",
+      "Segmentação 3D de Fluidos: Análise e Benchmark de Representações Volumétricas",
     description:
-      "Estudo acadêmico de segmentação e representação volumétrica de fluidos, com análise comparativa de métricas de desempenho, qualidade de segmentação e visualização 3D.",
+      "Estudo acadêmico com experimentos no Pipe Flow OpenFOAM, envolvendo segmentação e representação volumétrica de fluidos, análise comparativa de métricas e visualização 3D.",
     focus: [
       "Segmentação 3D",
       "Representações volumétricas",
