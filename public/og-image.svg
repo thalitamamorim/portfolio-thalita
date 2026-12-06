@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="627" viewBox="0 0 1200 627">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f8f7f1"/><stop offset="1" stop-color="#e9e7d9"/></linearGradient><linearGradient id="olive" x2="1" y2="1"><stop stop-color="#3c4828"/><stop offset="1" stop-color="#69734a"/></linearGradient></defs>
+<rect width="1200" height="627" fill="url(#bg)"/>
+<path d="M850 0h350v627H760c70-95 95-160 40-240-70-105-35-170 50-235z" fill="url(#olive)"/>
+<path d="M0 90Q160 12 285 0" fill="none" stroke="#414b30" stroke-width="2"/>
+<g fill="#414b30"><path d="M83 173l-30 24 30 24-8 12-45-36 45-36zM166 157h14l-50 90h-14zM196 173l8-12 45 36-45 36-8-12 30-24z"/></g>
+<text x="78" y="330" font-family="Arial,Helvetica,sans-serif" font-size="76" font-weight="700" fill="#28321e">Thalita Amorim</text>
+<text x="82" y="385" font-family="Arial,Helvetica,sans-serif" font-size="27" letter-spacing="8" fill="#414b30">DESENVOLVEDORA DE SOFTWARE</text>
+<path d="M0 420h410" stroke="#414b30" stroke-width="1.5"/>
+<text x="82" y="485" font-family="Arial,Helvetica,sans-serif" font-size="27" fill="#28321e">Transformando ideias em soluções digitais.</text>
+<text x="82" y="555" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="600" fill="#414b30">PORTFÓLIO  ·  BACK-END  ·  TECNOLOGIA</text>
+<g fill="none" stroke="#f8f7f1" stroke-width="2.5"><path d="M900 135h52v35h-52zM912 149l9-8 9 8M921 141v18"/><ellipse cx="926" cy="230" rx="25" ry="9"/><path d="M901 230v34c0 5 11 9 25 9s25-4 25-9v-34M901 247c0 5 11 9 25 9s25-4 25-9"/></g>
+<g fill="#f8f7f1" font-family="Arial,Helvetica,sans-serif"><text x="980" y="162" font-size="24">Desenvolvimento Back-end</text><text x="980" y="245" font-size="24">Banco de Dados</text><text x="900" y="345" font-size="24">Soluções escaláveis</text><text x="900" y="390" font-size="24">Aprendizado contínuo</text></g>
+<path d="M850 430l280 0 45 130H790z" fill="#20251b" stroke="#d9d6c8" stroke-width="5"/><path d="M825 555h360l-28 18H800z" fill="#c7c4b6"/>
+<g stroke="#75805a" stroke-width="5" stroke-linecap="round"><path d="M885 466h180M885 487h230M885 508h150M885 529h205"/></g>
+</svg>
