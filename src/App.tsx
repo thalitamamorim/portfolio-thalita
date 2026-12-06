@@ -306,6 +306,7 @@ function App() {
             <a href="#sobre">Sobre</a>
             <a href="#projetos">Projetos</a>
             <a href="#estudos">Estudos</a>
+            <a href="#colaboracoes">Colaborações</a>
             <a href="#contato">Contato</a>
           </nav>
 
