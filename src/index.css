@@ -21,7 +21,6 @@
 html {
   min-width: 320px;
   scroll-behavior: smooth;
-  scroll-padding-top: 100px;
 }
 
 body {
@@ -54,6 +53,6 @@ a:focus-visible {
 
 @media (max-width: 720px) {
   html {
-    scroll-padding-top: 125px;
+    scroll-padding-top: 40px;
   }
 }
