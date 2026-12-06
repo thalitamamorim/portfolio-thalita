@@ -473,9 +473,13 @@ function App() {
                 <br />
                 &nbsp;&nbsp; estudar()
                 <br />
+                &nbsp;&nbsp; tomar_cafe()
+                <br />
                 &nbsp;&nbsp; construir()
                 <br />
-                &nbsp;&nbsp; evoluir()
+                &nbsp;&nbsp; while True:
+                <br />
+                &nbsp;&nbsp;&nbsp;&nbsp; evoluir()
               </code>
             </div>
 
