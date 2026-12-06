@@ -140,7 +140,7 @@ const academicProjects = [
 
 function ImageDeck({ images, label }: ImageDeckProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [zoomedImage, setZoomedImage] = useState<string | null>(null);
+  const [zoomedIndex, setZoomedIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);
@@ -156,7 +156,7 @@ function ImageDeck({ images, label }: ImageDeckProps) {
   }, [images.length]);
 
   useEffect(() => {
-    if (!zoomedImage) return;
+    if (zoomedIndex === null) return;
 
     const dialog = dialogRef.current;
     const previousFocus = openerRef.current;
@@ -169,7 +169,17 @@ function ImageDeck({ images, label }: ImageDeckProps) {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setZoomedImage(null);
+        setZoomedIndex(null);
+        return;
+      }
+
+      if (event.key === "ArrowRight") {
+        setZoomedIndex((current) => current === null ? 0 : (current + 1) % images.length);
+        return;
+      }
+
+      if (event.key === "ArrowLeft") {
+        setZoomedIndex((current) => current === null ? 0 : (current - 1 + images.length) % images.length);
         return;
       }
 
@@ -199,7 +209,7 @@ function ImageDeck({ images, label }: ImageDeckProps) {
       window.removeEventListener("keydown", handleKeyDown);
       previousFocus?.focus();
     };
-  }, [zoomedImage]);
+  }, [zoomedIndex, images.length]);
 
   if (images.length === 0) return null;
 
@@ -228,7 +238,7 @@ function ImageDeck({ images, label }: ImageDeckProps) {
             key={`${item.image}-${item.position}`}
             onClick={(event) => {
               openerRef.current = event.currentTarget;
-              setZoomedImage(item.image);
+              setZoomedIndex(images.indexOf(item.image));
             }}
             aria-label={`Ampliar imagem ${index + 1} de ${label}`}
           >
@@ -251,34 +261,17 @@ function ImageDeck({ images, label }: ImageDeckProps) {
         </span>
       </div>
 
-      {zoomedImage && (
-        <div
-          className="image-zoom-backdrop"
-          role="presentation"
-          onClick={() => setZoomedImage(null)}
-        >
-          <div
-            className="image-zoom-content"
-            ref={dialogRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label={`Imagem ampliada: ${label}`}
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              className="image-zoom-close"
-              ref={closeButtonRef}
-              type="button"
-              onClick={() => setZoomedImage(null)}
-              aria-label="Fechar imagem ampliada"
-            >
-              ×
-            </button>
-
-            <img src={zoomedImage} alt={`${label} ampliada`} />
+      {zoomedIndex !== null && (
+        <div className="image-zoom-backdrop" role="presentation" onClick={() => setZoomedIndex(null)}>
+          <div className="image-zoom-content" ref={dialogRef} role="dialog" aria-modal="true" aria-label={`Galeria ampliada: ${label}`} onClick={(event) => event.stopPropagation()}>
+            <button className="image-zoom-close" ref={closeButtonRef} type="button" onClick={() => setZoomedIndex(null)} aria-label="Fechar galeria ampliada">×</button>
+            {images.length > 1 && <button className="image-zoom-nav image-zoom-prev" type="button" onClick={() => setZoomedIndex((current) => current === null ? 0 : (current - 1 + images.length) % images.length)} aria-label="Ver imagem anterior">‹</button>}
+            <img src={images[zoomedIndex]} alt={`${label} — imagem ${zoomedIndex + 1} de ${images.length}`} />
+            {images.length > 1 && <button className="image-zoom-nav image-zoom-next" type="button" onClick={() => setZoomedIndex((current) => current === null ? 0 : (current + 1) % images.length)} aria-label="Ver próxima imagem">›</button>}
+            <span className="image-zoom-counter" aria-live="polite">{zoomedIndex + 1}/{images.length}</span>
           </div>
         </div>
-      )}
+      )})}
     </>
   );
 }
