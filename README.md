@@ -1,5 +1,7 @@
 # Portfólio — Thalita Amorim
 
+🌐 **Acesse a versão publicada:** [portfolio-thalita-iota.vercel.app](https://portfolio-thalita-iota.vercel.app)
+
 Portfólio pessoal desenvolvido para apresentar minha trajetória na área de tecnologia, meus conhecimentos em desenvolvimento de software e os projetos que venho construindo ao longo da minha formação acadêmica e experiência prática.
 
 O projeto reúne aplicações desenvolvidas individualmente e em colaboração, explorando diferentes tecnologias, linguagens de programação e conceitos de desenvolvimento.
